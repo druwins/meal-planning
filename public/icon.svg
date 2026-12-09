@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="116" fill="#C85A32" />
+  <circle cx="256" cy="288" r="136" fill="#FAF7F2" fill-opacity="0.14" />
+  <!-- Steam curls -->
+  <path d="M196 154c0-18 14-26 14-44" stroke="#FAF7F2" stroke-width="18" stroke-linecap="round" />
+  <path d="M256 142c0-20 14-28 14-48" stroke="#FAF7F2" stroke-width="18" stroke-linecap="round" />
+  <path d="M316 154c0-18 14-26 14-44" stroke="#FAF7F2" stroke-width="18" stroke-linecap="round" />
+  <!-- Pot lid -->
+  <path d="M132 222h248" stroke="#FAF7F2" stroke-width="20" stroke-linecap="round" />
+  <path d="M232 200h48" stroke="#FAF7F2" stroke-width="20" stroke-linecap="round" />
+  <!-- Pot body -->
+  <path
+    d="M148 228h216v84c0 46.392-37.608 84-84 84h-48c-46.392 0-84-37.608-84-84v-84Z"
+    fill="#FAF7F2"
+  />
+  <!-- Handles -->
+  <path d="M112 252h36M364 252h36" stroke="#FAF7F2" stroke-width="20" stroke-linecap="round" />
+  <!-- Leftover leaf / loop accent inside pot -->
+  <path
+    d="M214 310c0-23.196 18.804-42 42-42h28v24c0 23.196-18.804 42-42 42h-28v-24Z"
+    fill="#357A55"
+  />
+  <path d="M214 334l44-44" stroke="#FAF7F2" stroke-width="10" stroke-linecap="round" />
+</svg>
