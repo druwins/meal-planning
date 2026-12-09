@@ -1,11 +1,19 @@
-const CACHE_NAME = 'cookonce-shell-v1';
-const APP_SHELL = ['/', '/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'cookonce-shell-v2';
+
+function getShellUrls() {
+  const scope = self.registration.scope;
+  return [
+    new URL('./', scope).href,
+    new URL('./manifest.webmanifest', scope).href,
+    new URL('./icon.svg', scope).href,
+  ];
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => cache.addAll(getShellUrls()))
       .then(() => self.skipWaiting()),
   );
 });
@@ -29,15 +37,17 @@ self.addEventListener('fetch', (event) => {
   // Never cache Supabase API / realtime requests
   if (url.origin !== self.location.origin) return;
 
+  const appRoot = new URL('./', self.registration.scope).href;
+
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/', copy));
+          caches.open(CACHE_NAME).then((cache) => cache.put(appRoot, copy));
           return response;
         })
-        .catch(() => caches.match('/')),
+        .catch(() => caches.match(appRoot)),
     );
     return;
   }

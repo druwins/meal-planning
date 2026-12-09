@@ -2,14 +2,15 @@
   "name": "CookOnce — Shared Meal Planner",
   "short_name": "CookOnce",
   "description": "Plan one cooked meal a day and link leftovers for the other, synced with your partner.",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#faf7f2",
   "theme_color": "#c85a32",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

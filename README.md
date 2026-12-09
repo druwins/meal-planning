@@ -45,6 +45,18 @@ VITE_SUPABASE_URL=https://your-project-id.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-4. Restart `pnpm dev` (or deploy to Vercel / Netlify / Cloudflare Pages with those same two environment variables).
+4. Restart `pnpm dev` (or add those two keys to GitHub Actions variables/secrets—see below).
 5. Create an account, create your kitchen, and send your wife the invite link or 6-character code from the **Share** modal.
-6. On iPhone (**Safari → Share → Add to Home Screen**) or Android (**Chrome → Install app**) to use it like a native app.
+6. _(Recommended)_ Once both of you have created accounts, disable **Allow new users to sign up** in **Supabase Dashboard → Authentication → Sign In / Providers** so nobody else can register on your Supabase project.
+7. On iPhone (**Safari → Share → Add to Home Screen**) or Android (**Chrome → Install app**) to use it like a native app.
+
+## Deploying to GitHub Pages
+
+This repo includes [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) to automatically test, build, and deploy to GitHub Pages on every push to `main`.
+
+To enable live Supabase sync on your GitHub Pages site:
+
+1. In your GitHub repo, go to **Settings → Secrets and variables → Actions → Variables** (or **Secrets**).
+2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+3. Re-run the **Deploy to GitHub Pages** workflow from the **Actions** tab.
+4. In **Supabase Dashboard → Authentication → URL Configuration**, add your GitHub Pages URL (e.g., `https://<username>.github.io/meal-planning/`) to **Site URL** / **Redirect URLs**.

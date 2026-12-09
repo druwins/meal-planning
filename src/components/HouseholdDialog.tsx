@@ -48,7 +48,7 @@ export function HouseholdDialog({
 
   const shareUrl =
     household && typeof window !== 'undefined'
-      ? `${window.location.origin}/?join=${encodeURIComponent(household.inviteCode)}`
+      ? `${window.location.origin}${import.meta.env.BASE_URL}?join=${encodeURIComponent(household.inviteCode)}`
       : '';
 
   const copyText = async (value: string, kind: 'code' | 'link') => {
