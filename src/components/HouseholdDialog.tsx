@@ -252,13 +252,15 @@ export function HouseholdDialog({
                   className="mt-2.5 list-decimal space-y-1 pl-4 text-xs leading-relaxed"
                   style={{ color: 'var(--ink-muted)' }}
                 >
-                  <li>Create a free project at supabase.com.</li>
+                  <li>Create (or reuse) a Supabase project at supabase.com.</li>
                   <li>
-                    Run <code>supabase/schema.sql</code> in the Supabase SQL Editor.
+                    Run <code>supabase/schema.sql</code> in the SQL Editor, then add{' '}
+                    <code>meal_planning</code> under{' '}
+                    <strong>Project Settings → Data API → Exposed schemas</strong>.
                   </li>
                   <li>
                     Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to{' '}
-                    <code>.env.local</code> (or your hosting provider&apos;s env vars).
+                    <code>.env.local</code> (or GitHub Actions variables/secrets).
                   </li>
                 </ol>
                 <div

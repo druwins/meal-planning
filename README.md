@@ -36,19 +36,22 @@ pnpm dev
 
 ## Enabling Shared Live Sync with Supabase
 
-1. Create a free project at [supabase.com](https://supabase.com).
+All tables and functions live in a dedicated **`meal_planning`** PostgreSQL schema, so you can safely share one Supabase project with other apps without table or function name collisions.
+
+1. Create (or reuse) a project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor → New query**, paste the contents of `supabase/schema.sql`, and run it.
-3. Copy `.env.example` to `.env.local` and fill in your **Project URL** and **anon public key** (from **Project Settings → API**):
+3. In **Project Settings → Data API (API) → Exposed schemas**, add **`meal_planning`** and save.
+4. Copy `.env.example` to `.env.local` and fill in your **Project URL** and **anon public key** (from **Project Settings → API**):
 
 ```env
 VITE_SUPABASE_URL=https://your-project-id.supabase.co
 VITE_SUPABASE_ANON_KEY=your-anon-key
 ```
 
-4. Restart `pnpm dev` (or add those two keys to GitHub Actions variables/secrets—see below).
-5. Create an account, create your kitchen, and send your wife the invite link or 6-character code from the **Share** modal.
-6. _(Recommended)_ Once both of you have created accounts, disable **Allow new users to sign up** in **Supabase Dashboard → Authentication → Sign In / Providers** so nobody else can register on your Supabase project.
-7. On iPhone (**Safari → Share → Add to Home Screen**) or Android (**Chrome → Install app**) to use it like a native app.
+5. Restart `pnpm dev` (or add those two keys to GitHub Actions variables/secrets—see below).
+6. Create an account, create your kitchen, and send your wife the invite link or 6-character code from the **Share** modal.
+7. _(Optional)_ If this Supabase project is only for your household, disable **Allow new users to sign up** in **Supabase Dashboard → Authentication → Sign In / Providers** after both of you register.
+8. On iPhone (**Safari → Share → Add to Home Screen**) or Android (**Chrome → Install app**) to use it like a native app.
 
 ## Deploying to GitHub Pages
 

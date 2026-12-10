@@ -9,7 +9,7 @@ import {
   loadLocalState,
   saveLocalState,
 } from '../lib/localStore';
-import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import { isSupabaseConfigured, supabase, SUPABASE_SCHEMA } from '../lib/supabase';
 import {
   createHousehold as createSupabaseHousehold,
   deleteSupabaseMeal,
@@ -182,7 +182,7 @@ export function useMealPlanner(): MealPlannerState {
         'postgres_changes',
         {
           event: '*',
-          schema: 'public',
+          schema: SUPABASE_SCHEMA,
           table: 'meal_entries',
           filter: `household_id=eq.${household.id}`,
         },
@@ -194,7 +194,7 @@ export function useMealPlanner(): MealPlannerState {
         'postgres_changes',
         {
           event: '*',
-          schema: 'public',
+          schema: SUPABASE_SCHEMA,
           table: 'household_members',
           filter: `household_id=eq.${household.id}`,
         },
