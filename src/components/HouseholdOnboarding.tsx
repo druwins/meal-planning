@@ -47,7 +47,7 @@ export function HouseholdOnboarding({
   };
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-10">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-5 py-10">
       <div
         className="rounded-3xl border p-6 shadow-sm sm:p-8"
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border)' }}

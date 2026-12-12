@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cookonce-shell-v2';
+const CACHE_NAME = 'cookonce-shell-v3';
 
 function getShellUrls() {
   const scope = self.registration.scope;
@@ -6,6 +6,8 @@ function getShellUrls() {
     new URL('./', scope).href,
     new URL('./manifest.webmanifest', scope).href,
     new URL('./icon.svg', scope).href,
+    new URL('./favicon.ico', scope).href,
+    new URL('./favicon-32x32.png', scope).href,
   ];
 }
 
@@ -43,8 +45,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(appRoot, copy));
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(appRoot, copy));
+          }
           return response;
         })
         .catch(() => caches.match(appRoot)),

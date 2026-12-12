@@ -6,6 +6,12 @@
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#171412" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'"
+    />
     <meta
       name="description"
       content="CookOnce — Shared weekly meal planner built for cooking once a day and enjoying leftovers for the other meal."
@@ -13,13 +19,36 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="CookOnce" />
+    <link rel="icon" href="./favicon.ico" sizes="16x16 32x32" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
     <link rel="apple-touch-icon" href="./icon.svg" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>CookOnce — Shared Weekly Meal Planner</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <noscript>
+        <div class="noscript-page">
+          <main class="noscript-main">
+            <section class="noscript-card" aria-labelledby="noscript-heading">
+              <img src="./icon.svg" alt="" width="48" height="48" class="noscript-icon" />
+              <h1 id="noscript-heading" class="font-display noscript-title">
+                JavaScript is required
+              </h1>
+              <p class="noscript-body">
+                CookOnce is an interactive weekly meal planner that runs in your browser and
+                requires JavaScript to load, edit, and save your meal schedule. Please enable
+                JavaScript in your browser settings and reload this page.
+              </p>
+            </section>
+          </main>
+          <footer class="noscript-footer">
+            <p>© 2026 Brian Amelio. All rights reserved.</p>
+          </footer>
+        </div>
+      </noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

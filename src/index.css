@@ -212,3 +212,58 @@ dialog::backdrop {
   border: 0 !important;
   white-space: nowrap !important;
 }
+
+/* Styled accessible <noscript> fallback */
+.noscript-page {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background-color: var(--bg-page);
+  color: var(--ink);
+}
+
+.noscript-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1.25rem;
+}
+
+.noscript-card {
+  width: min(28rem, 100%);
+  border: 1px solid var(--border);
+  border-radius: 1.5rem;
+  background-color: var(--bg-surface);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 12px 32px -16px rgb(0 0 0 / 0.18);
+}
+
+.noscript-icon {
+  display: block;
+  margin: 0 auto 1rem;
+  border-radius: 0.75rem;
+}
+
+.noscript-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.noscript-body {
+  margin: 0.75rem 0 0;
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.noscript-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 1rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}

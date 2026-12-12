@@ -15,6 +15,8 @@ import { DayCard } from './components/DayCard';
 import { HouseholdDialog } from './components/HouseholdDialog';
 import { HouseholdOnboarding } from './components/HouseholdOnboarding';
 import { MealEditorDialog } from './components/MealEditorDialog';
+import { PrivacyDialog } from './components/PrivacyDialog';
+import { SiteFooter } from './components/SiteFooter';
 import { useMealPlanner } from './hooks/useMealPlanner';
 import { formatWeekRange, getWeekDates, getWeekStartIso, todayIso } from './lib/dates';
 import { getWeekSummary } from './lib/planning';
@@ -36,6 +38,7 @@ export function App() {
   const planner = useMealPlanner();
   const [editingSlot, setEditingSlot] = useState<EditingSlotState | null>(null);
   const [householdDialogOpen, setHouseholdDialogOpen] = useState(false);
+  const [privacyDialogOpen, setPrivacyDialogOpen] = useState(false);
 
   const today = todayIso();
   const currentWeekStart = getWeekStartIso(today, 'monday');
@@ -60,40 +63,62 @@ export function App() {
     [weekDates, planner.entries],
   );
 
+  const privacyDialog = (
+    <PrivacyDialog
+      open={privacyDialogOpen}
+      syncMode={planner.syncMode}
+      onClose={() => setPrivacyDialogOpen(false)}
+    />
+  );
+
   // Supabase Auth loading state
   if (planner.authLoading) {
     return (
-      <div className="flex min-h-dvh items-center justify-center">
-        <div className="text-center">
-          <div
-            className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-white"
-            style={{ backgroundColor: 'var(--cook)' }}
-          >
-            <Flame className="h-6 w-6 animate-pulse" aria-hidden="true" />
+      <div className="flex min-h-dvh flex-col">
+        <main className="flex flex-1 items-center justify-center px-5 py-10">
+          <div className="text-center">
+            <div
+              className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl text-white"
+              style={{ backgroundColor: 'var(--cook)' }}
+            >
+              <Flame className="h-6 w-6 animate-pulse" aria-hidden="true" />
+            </div>
+            <p className="text-sm font-medium" style={{ color: 'var(--ink-muted)' }}>
+              Opening your kitchen…
+            </p>
           </div>
-          <p className="text-sm font-medium" style={{ color: 'var(--ink-muted)' }}>
-            Opening your kitchen…
-          </p>
-        </div>
+        </main>
+        <SiteFooter onOpenPrivacy={() => setPrivacyDialogOpen(true)} />
+        {privacyDialog}
       </div>
     );
   }
 
   // Supabase sign-in screen
   if (planner.syncMode === 'supabase' && !planner.user) {
-    return <AuthScreen onSignIn={planner.signIn} onSignUp={planner.signUp} />;
+    return (
+      <div className="flex min-h-dvh flex-col">
+        <AuthScreen onSignIn={planner.signIn} onSignUp={planner.signUp} />
+        <SiteFooter onOpenPrivacy={() => setPrivacyDialogOpen(true)} />
+        {privacyDialog}
+      </div>
+    );
   }
 
   // Supabase household onboarding screen
   if (planner.syncMode === 'supabase' && !planner.household) {
     return (
-      <HouseholdOnboarding
-        initialJoinCode={getInitialJoinCode()}
-        userEmail={planner.user?.email ?? null}
-        onCreateHousehold={planner.createHousehold}
-        onJoinHousehold={planner.joinHousehold}
-        onSignOut={planner.signOut}
-      />
+      <div className="flex min-h-dvh flex-col">
+        <HouseholdOnboarding
+          initialJoinCode={getInitialJoinCode()}
+          userEmail={planner.user?.email ?? null}
+          onCreateHousehold={planner.createHousehold}
+          onJoinHousehold={planner.joinHousehold}
+          onSignOut={planner.signOut}
+        />
+        <SiteFooter onOpenPrivacy={() => setPrivacyDialogOpen(true)} />
+        {privacyDialog}
+      </div>
     );
   }
 
@@ -105,7 +130,7 @@ export function App() {
       : { dot: 'var(--cook)', label: 'Local mode' };
 
   return (
-    <div className="min-h-dvh pb-12">
+    <div className="flex min-h-dvh flex-col">
       {/* Sticky App Header */}
       <header
         className="sticky top-0 z-20 border-b backdrop-blur-md"
@@ -223,7 +248,7 @@ export function App() {
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 pb-10 sm:px-6">
         {planner.errorMessage && (
           <div
             role="alert"
@@ -356,6 +381,10 @@ export function App() {
         onResetLocalDemo={planner.resetLocalDemo}
         onClearLocalWeek={planner.clearLocalWeek}
       />
+      <SiteFooter onOpenPrivacy={() => setPrivacyDialogOpen(true)} />
+
+      {/* Privacy & Data Notice Modal (<dialog>) */}
+      {privacyDialog}
     </div>
   );
 }
